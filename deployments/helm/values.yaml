@@ -51,6 +51,15 @@ ingress:
           pathType: Prefix
   tls: []
 
+httpRoute:
+  enabled: false
+  annotations: {}
+  labels: {}
+  parentRefs: []
+  hostnames: []
+  # An empty list routes all paths to the Gangplank Service.
+  rules: []
+
 envs: {}
 envFrom: []
 sensitiveEnvs:
@@ -132,6 +141,10 @@ config:
   # a Kubernetes cluster and doesn't need to be set.
   # Env var: GANGPLANK_CONFIG_CLUSTER_CA_PATH
   # clusterCAPath: "/var/run/secrets/kubernetes.io/serviceaccount/ca.crt"
+
+  # The path to the identity provider CA to embed in the generated kubeconfig.
+  # Env var: GANGPLANK_CONFIG_IDP_CA_PATH
+  # idpCAPath: /cacerts/idp.crt
 
   # The path to a root CA to trust for self signed certificates at the Oauth2 URLs
   # Env var: GANGPLANK_CONFIG_TRUSTED_CA_PATH
