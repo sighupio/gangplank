@@ -51,6 +51,19 @@ goreleaser check
 goreleaser release --clean
 """
 
+[tasks."release-chart"]
+description = "Publish the Helm chart"
+run = """
+repo=oci://registry.sighup.io/fury/charts
+version=$(sed -n 's/^version: //p' deployments/helm/Chart.yaml)
+if helm show chart "$repo/gangplank" --version "$version" > /dev/null 2>&1; then
+  echo "Chart $version is already published"
+  exit 0
+fi
+helm package deployments/helm --destination dist/chart
+helm push "dist/chart/gangplank-$version.tgz" "$repo"
+"""
+
 [tasks."license-check"]
 description = "Check license headers"
 run = """

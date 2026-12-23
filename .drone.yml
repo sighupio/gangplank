@@ -134,6 +134,28 @@ steps:
         include:
           - refs/tags/v**
 
+  - name: release-chart
+    image: quay.io/sighup/mise:v2025.4.4
+    commands:
+      - eval "$(mise activate bash --shims)"
+      - mkdir -p /root/.docker
+      - printf "%s" "$DOCKER_CONFIG_JSON" > /root/.docker/config.json
+      - mise run release-chart
+    environment:
+      MISE_DATA_DIR: /mise-data
+      DOCKER_CONFIG_JSON:
+        from_secret: DOCKERCONFIGJSON_FURY
+    volumes:
+      - name: mise-cache
+        path: /mise-data
+    depends_on:
+      - test
+      - check-license
+    when:
+      ref:
+        include:
+          - refs/heads/main
+
 volumes:
   - name: dockersock
     host:
